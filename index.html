@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigular Screen Recorder - Записывайте экран легко!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f7;
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 60px 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            font-size: 3.5em;
+            margin: 0;
+            padding-left: 20px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        .header .logo {
+            width: 100px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+        .feature-item {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            flex: 1 1 calc(33% - 50px);
+            min-width: 280px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        .feature-item h3 {
+            color: #3498db;
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .feature-item p {
+            font-size: 1em;
+            color: #555;
+        }
+
+        .download-section {
+            padding: 50px 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        .download-section h2 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .download-button {
+            display: inline-block;
+            background-color: #2ecc71;
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.4em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+        }
+        .download-button:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .instructions {
+            text-align: left;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+        .instructions h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .instructions ol {
+            padding-left: 25px;
+            list-style-type: decimal;
+        }
+        .instructions li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: #555;
+        }
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+                padding-left: 10px;
+            }
+            .header p {
+                font-size: 1em;
+            }
+            .feature-item {
+                flex: 1 1 calc(50% - 20px);
+            }
+            .download-button {
+                padding: 15px 30px;
+                font-size: 1.2em;
+            }
+            .header .logo {
+                width: 80px;
+            }
+            .header-title-container {
+                flex-direction: column;
+            }
+            .header-title-container .logo {
+                margin-bottom: 10px;
+            }
+            .header-title-container h1 {
+                padding-left: 0;
+            }
+        }
+        @media (max-width: 480px) {
+            .feature-item {
+                flex: 1 1 100%;
+            }
+            .container {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            .header {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-title-container">
+            <img src="vigular_logo.png" alt="Vigular Screen Recorder Logo" class="logo">
+            <h1>Vigular Screen Recorder</h1>
+        </div>
+        <p>Ваш идеальный инструмент для записи экрана и создания мгновенных скриншотов на Windows.</p>
+        <p>Просто. Быстро. Эффективно.</p>
+    </div>
+
+    <div class="container">
+        <h2>Почему Vigular Screen Recorder?</h2>
+        <div class="features">
+            <div class="feature-item">
+                <h3>Простота использования</h3>
+                <p>Интуитивно понятный интерфейс позволяет начать запись всего в один клик. Идеально подходит для новичков и опытных пользователей.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Качественная запись видео</h3>
+                <p>Записывайте видео с экрана в высоком разрешении, сохраняя каждую деталь. Идеально для туториалов, игровых моментов или презентаций.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Настраиваемые параметры</h3>
+                <p>Легко регулируйте частоту кадров (FPS), выбирайте папку для сохранения и устанавливайте желаемое качество видео в настройках.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Мгновенные скриншоты</h3>
+                <p>Делайте снимки экрана быстро и без труда. Идеально подходит для захвата важной информации или интересных моментов.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Легкий и быстрый</h3>
+                <p>Приложение не нагружает систему и обеспечивает плавную запись даже на менее мощных компьютерах.</p>
+            </div>
+            <div class="feature-item">
+                <h3>Удобные горячие клавиши</h3>
+                <p>Используйте горячие клавиши (F9, F10, F11) для быстрого начала, остановки записи и создания скриншотов без отвлечения.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="download-section">
+        <h2>Готовы начать записывать?</h2>
+        <a href="https://candid-moonbeam-693f41.netlify.app/Vigular%20Screen%20Recorder.exe" class="download-button">Скачать Vigular Screen Recorder (EXE)</a>
+        <p style="margin-top: 20px; font-size: 1.1em;">Версия: 1.0. Совместимо с Windows.</p>
+    </div>
+
+    <div class="container instructions">
+        <h2>Как начать пользоваться:</h2>
+        <ol>
+            <li><strong>Скачайте приложение:</strong> Нажмите на кнопку "Скачать Vigular Screen Recorder (EXE)" выше.</li>
+            <li><strong>Запустите установочный файл:</strong> После завершения загрузки найдите файл <code>Vigular Screen Recorder.exe</code> и дважды щелкните по нему. Следуйте инструкциям на экране для установки.</li>
+            <li><strong>Запустите приложение:</strong> После установки вы найдете ярлык приложения в меню "Пуск" или на рабочем столе. Дважды щелкните по нему, чтобы запустить Vigular Screen Recorder.</li>
+            <li><strong>Начните запись:</strong> Нажмите кнопку "Начать запись" (или F9) для старта записи всего экрана. Кнопка "Остановить запись" (или F10) завершит процесс.</li>
+            <li><strong>Сделайте скриншот:</strong> Нажмите кнопку "Скриншот" (или F11), чтобы сделать моментальный снимок экрана.</li>
+            <li><strong>Измените настройки:</strong> Через кнопку "Настройки" вы можете выбрать папку для сохранения файлов, настроить частоту кадров (FPS) и качество видео.</li>
+        </ol>
+        <p>Если у вас возникнут вопросы или потребуется помощь, пожалуйста, свяжитесь с нами.</p>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Vigular Screen Recorder. Все права защищены.</p>
+    </div>
+</body>
+</html>
